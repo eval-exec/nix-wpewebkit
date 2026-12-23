@@ -41,7 +41,7 @@ nix build github:eval-exec/nix-wpewebkit#wpewebkit
 As a flake input, the input's `nixConfig` is not applied automatically; enable the cache yourself with:
 
 ```bash
-cachix use nix-wpe-webkit
+cachix use nix-wpewebkit
 ```
 
 If the exact derivation is already built in the cache, users download binaries instead of building locally.

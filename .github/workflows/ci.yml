@@ -30,13 +30,13 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: cachix/cachix-action@v16
         with:
-          name: nix-wpe-webkit
+          name: nix-wpewebkit
 
       - name: Setup Cachix
         if: github.event_name != 'pull_request'
         uses: cachix/cachix-action@v16
         with:
-          name: nix-wpe-webkit
+          name: nix-wpewebkit
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Check flake

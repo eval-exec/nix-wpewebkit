@@ -2,9 +2,9 @@
   description = "Standalone WPE WebKit package for Nix";
 
   nixConfig = {
-    extra-substituters = [ "https://nix-wpe-webkit.cachix.org" ];
+    extra-substituters = [ "https://nix-wpewebkit.cachix.org" ];
     extra-trusted-public-keys = [
-      "nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
+      "nix-wpewebkit.cachix.org-1:t51CNbWbL4CpNmHMzOu+S1+vBTa6g7zq6aoLT7kNQCw="
     ];
   };
 
