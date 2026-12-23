@@ -1,4 +1,4 @@
-# nix-wpe-webkit
+# nix-wpewebkit
 
 Standalone `wpewebkit` package for Nix, with optional binary cache publishing via Cachix.
 
@@ -12,14 +12,14 @@ nix build .#wpewebkit
 
 ```nix
 {
-  inputs.nix-wpe-webkit.url = "github:eval-exec/nix-wpe-webkit";
+  inputs.nix-wpewebkit.url = "github:eval-exec/nix-wpewebkit";
 
-  outputs = { self, nixpkgs, nix-wpe-webkit, ... }: {
+  outputs = { self, nixpkgs, nix-wpewebkit, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ({ pkgs, ... }: {
-          nixpkgs.overlays = [ nix-wpe-webkit.overlays.default ];
+          nixpkgs.overlays = [ nix-wpewebkit.overlays.default ];
           environment.systemPackages = [ pkgs.wpewebkit ];
         })
       ];
@@ -44,7 +44,7 @@ cachix use <your-cache-name>
 Then build/install normally:
 
 ```bash
-nix build github:eval-exec/nix-wpe-webkit#wpewebkit
+nix build github:eval-exec/nix-wpewebkit#wpewebkit
 ```
 
 If the exact derivation is already built in your cache, users download binaries instead of building locally.
