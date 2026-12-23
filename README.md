@@ -30,21 +30,18 @@ nix build .#wpewebkit
 
 ## Binary cache (Cachix)
 
-1. Create a cache at https://app.cachix.org.
-2. In GitHub repo settings, add:
-   - Secret: `CACHIX_AUTH_TOKEN` (write token from Cachix).
-3. Push to `main` to trigger `.github/workflows/ci.yml`.
+Builds on `main` are pushed to the `nix-wpe-webkit` Cachix cache by `.github/workflows/ci.yml` (PRs only read from it).
 
-Users can enable your cache with:
-
-```bash
-cachix use <your-cache-name>
-```
-
-Then build/install normally:
+The cache is configured via `nixConfig` in `flake.nix`, so building the flake directly can substitute from it (accept the flake config when prompted, or pass `--accept-flake-config`):
 
 ```bash
 nix build github:eval-exec/nix-wpewebkit#wpewebkit
 ```
 
-If the exact derivation is already built in your cache, users download binaries instead of building locally.
+As a flake input, the input's `nixConfig` is not applied automatically; enable the cache yourself with:
+
+```bash
+cachix use nix-wpe-webkit
+```
+
+If the exact derivation is already built in the cache, users download binaries instead of building locally.

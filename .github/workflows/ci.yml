@@ -39,5 +39,8 @@ jobs:
           name: nix-wpe-webkit
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
+      - name: Check flake
+        run: nix flake check --no-build
+
       - name: Build wpewebkit
         run: nix build .#wpewebkit --print-build-logs
