@@ -8,6 +8,7 @@
   expat,
   fetchurl,
   flex,
+  flite,
   fontconfig,
   freetype,
   gettext,
@@ -105,6 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
     cairo
     enchant
     expat
+    (lib.getDev flite)
+    (lib.getLib flite)
     fontconfig
     freetype
     glib
@@ -151,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_DOCUMENTATION" true)
     (lib.cmakeBool "ENABLE_INTROSPECTION" true)
     (lib.cmakeBool "ENABLE_MINIBROWSER" false)
-    (lib.cmakeBool "ENABLE_SPEECH_SYNTHESIS" false)
+    (lib.cmakeBool "ENABLE_SPEECH_SYNTHESIS" true)
     (lib.cmakeBool "ENABLE_WPE_PLATFORM" true)
     (lib.cmakeBool "USE_LIBBACKTRACE" false)
   ];
