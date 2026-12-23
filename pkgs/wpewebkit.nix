@@ -150,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "PORT" "WPE")
     (lib.cmakeBool "ENABLE_DOCUMENTATION" true)
     (lib.cmakeBool "ENABLE_INTROSPECTION" true)
-    (lib.cmakeBool "ENABLE_MINIBROWSER" true)
+    (lib.cmakeBool "ENABLE_MINIBROWSER" false)
     (lib.cmakeBool "ENABLE_SPEECH_SYNTHESIS" false)
     (lib.cmakeBool "ENABLE_WPE_PLATFORM" true)
     (lib.cmakeBool "USE_LIBBACKTRACE" false)
